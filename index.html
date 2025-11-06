@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chinnamiram Community Project</title>
+  <meta name="description" content="Village-level community development survey & awareness campaign - Chinnamiram" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="container" style="display:flex;align-items:center">
+      <div class="brand">
+        <!-- simple logo -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#fff" opacity="0.06"/>
+          <path d="M6 14c1.5-2 4-3 6-3s4.5 1 6 3v2H6v-2z" fill="#fff" opacity="0.14"/>
+          <path d="M12 7a2.5 2.5 0 110 5 2.5 2.5 0 010-5z" fill="#fff"/>
+        </svg>
+        <div>
+          <div style="font-weight:800">Chinnamiram CSP</div>
+          <div style="font-size:12px;opacity:.9">Community Service Internship — 2025</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#survey">Survey</a>
+        <a class="nav-link" href="#implementation">Implementation</a>
+        <a class="nav-link" href="#gallery">Gallery</a>
+      </nav>
+
+      <button class="hamburger" onclick="document.body.classList.toggle('menu-open')">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <h1 id="hero-title">Village-Level Community Development — Chinnamiram</h1>
+        <p class="lead">A student-led community survey & awareness campaign addressing drainage, waste management, noise pollution and digital inclusion. Implemented via surveys, street plays, clean-ups and community partnerships.</p>
+
+        <div class="cards" aria-hidden="false" style="margin-top:14px">
+          <div class="card">
+            <h3>Goal</h3>
+            <p>Identify local infrastructure issues and implement awareness & practical solutions to improve health and sanitation.</p>
+          </div>
+          <div class="card">
+            <h3>Area</h3>
+            <p>Chinnamiram Village, West Godavari District — 30+ households surveyed</p>
+          </div>
+          <div class="card">
+            <h3>Key Issues</h3>
+            <p>Poor drainage, improper waste disposal, vendor sound pollution, and weak internet connectivity.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="hero-right" aria-label="Quick actions">
+        <strong style="color:#2b106b">Quick Actions</strong>
+        <button class="primary" onclick="document.getElementById('survey-form').scrollIntoView({behavior:'smooth'})" style="width:100%">Fill Sample Survey</button>
+        <small class="hint">Use the sample form to simulate data collection for your report.</small>
+
+        <div style="width:100%;margin-top:6px">
+          <div style="background:#f8f7ff;padding:10px;border-radius:8px;text-align:left">
+            <strong style="display:block">Implementation Steps</strong>
+            <small style="display:block;color:#666">Survey → Awareness → Practical interventions → Monitoring</small>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <h2 id="about-title">About the Project</h2>
+      </div>
+      <p style="color:#444;line-height:1.6">
+        The project conducted a baseline survey in Chinnamiram to document drainage failures, waste disposal habits, and the social impact of loudspeaker use by vendors. Interventions included awareness campaigns (posters, street plays), practical cleaning drives, twin-bin segregation trials, and vendor engagement. The approach is participatory — local volunteers and the Panchayat were engaged to ensure sustainability.
+      </p>
+    </section>
+
+    <!-- SURVEY -->
+    <section id="survey" aria-labelledby="survey-title">
+      <div class="section-head">
+        <h2 id="survey-title">Baseline Health & Survey</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Develop Sample Survey</h4>
+            <p>Survey collects household info: drainage issues, garbage habits, noise complaints, access to health and internet. Forms were bilingual and door-to-door administered.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Inclusive Fieldwork</h4>
+            <p>Visited 30+ households across age and occupation groups, photographed problem zones (geo-tagged), and interviewed Panchayat members and sanitation staff to map priorities.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Data & Documentation</h4>
+            <p>Collected both quantitative (counts, durations) and qualitative (resident comments, photos) data. This informed targeted interventions for high-priority zones.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- sample form -->
+      <form class="survey-form" id="survey-form" onsubmit="submitSurvey(event)" style="margin-top:14px;max-width:740px">
+        <input id="name" placeholder="Respondent name (optional)" />
+        <select id="occupation">
+          <option value="">Occupation</option>
+          <option>Farming</option>
+          <option>Shopkeeper</option>
+          <option>Student</option>
+          <option>Other</option>
+        </select>
+        <label style="font-size:13px;color:#333">Do you face drainage/sanitation issues?</label>
+        <select id="drainage">
+          <option value="">Select one</option>
+          <option>Yes — frequent waterlogging</option>
+          <option>Sometimes</option>
+          <option>No</option>
+        </select>
+
+        <label style="font-size:13px;color:#333">Internet connection</label>
+        <select id="internet">
+          <option value="">Select</option>
+          <option>Poor</option>
+          <option>Intermittent</option>
+          <option>Good</option>
+        </select>
+
+        <textarea id="notes" placeholder="Any additional notes or observations" rows="3"></textarea>
+
+        <div style="display:flex;gap:8px">
+          <button type="submit" class="primary">Submit Sample</button>
+          <button type="button" onclick="resetForm()">Reset</button>
+        </div>
+        <div id="form-response" style="color:green;font-size:13px;margin-top:8px;display:none">Sample saved (in browser). Use for demo or export later.</div>
+      </form>
+
+    </section>
+
+    <!-- IMPLEMENTATION -->
+    <section id="implementation" aria-labelledby="impl-title">
+      <div class="section-head">
+        <h2 id="impl-title">Participatory Awareness & Implementation</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Community Meetings & Planning</h4>
+            <p>Initial meetings with Panchayat, vendors, and volunteers to set objectives and form a local action team for coordination and long-term monitoring.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Awareness & Education</h4>
+            <p>Bilingual posters and street-plays addressed hygiene, waste segregation, and noise. School sessions encouraged youth-led initiatives.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Practical Interventions</h4>
+            <p>Introduced twin-bin segregation in pilot households, coordinated cleanup of blocked drains, and negotiated vendor noise schedules with the Panchayat.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>Monitoring & Feedback</h4>
+            <p>Follow-up visits, photo documentation, and feedback sessions were used to measure impact and refine activities.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ACTION PLAN TABLE -->
+    <section aria-labelledby="ap-title" style="margin-top:22px">
+      <div class="section-head"><h2 id="ap-title">Action Plan (Summary)</h2></div>
+      <div style="background:#fff;padding:12px;border-radius:10px;border:1px solid rgba(20,20,40,0.03)">
+        <table style="width:100%;border-collapse:collapse;font-size:14px">
+          <thead>
+            <tr style="text-align:left;color:#2b106b">
+              <th style="padding:8px">Problem</th>
+              <th style="padding:8px">Action</th>
+              <th style="padding:8px">Stakeholders</th>
+              <th style="padding:8px">Timeframe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding:8px">Inefficient drainage</td>
+              <td style="padding:8px">Engineering check, clearing channels, community maintenance</td>
+              <td style="padding:8px">Panchayat, Volunteers</td>
+              <td style="padding:8px">3–6 months</td>
+            </tr>
+            <tr>
+              <td style="padding:8px">Irregular garbage collection</td>
+              <td style="padding:8px">Increase collection frequency & twin-bin pilot</td>
+              <td style="padding:8px">Panchayat, Sanitation workers</td>
+              <td style="padding:8px">1 month (pilot)</td>
+            </tr>
+            <tr>
+              <td style="padding:8px">Vendor sound pollution</td>
+              <td style="padding:8px">Implement vendor time windows & awareness</td>
+              <td style="padding:8px">Panchayat, Vendors</td>
+              <td style="padding:8px">1–2 months</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" aria-labelledby="gallery-title">
+  <div class="section-head"><h2 id="gallery-title">Gallery (Field Work & Activities)</h2></div>
+  <p style="color:#444;margin-bottom:8px">Real-time field activities documented during the awareness and implementation phase.</p>
+
+  <div class="gallery">
+
+    <div class="thumb">
+      <img src="https://images.unsplash.com/photo-1672401497662-c1721770129a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2233"
+           alt="Blocked drainage area - Week 1"
+           style="width:100%;height:120px;object-fit:cover;border-radius:6px">
+      <div style="font-size:12px;margin-top:4px">Blocked Drain Area (Before Cleaning)</div>
+    </div>
+
+    <div class="thumb">
+      <img src="https://images.unsplash.com/photo-1759028637437-fde090ed47aa?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1035"
+           alt="Street play awareness"
+           style="width:100%;height:120px;object-fit:cover;border-radius:6px">
+      <div style="font-size:12px;margin-top:4px">Street Play During Awareness Program</div>
+    </div>
+
+    <div class="thumb">
+      <img src="https://images.unsplash.com/photo-1678460917394-dc18334d5280?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1770"
+           alt="Waste segregation bins"
+           style="width:100%;height:120px;object-fit:cover;border-radius:6px">
+      <div style="font-size:12px;margin-top:4px">Two-Bin Waste Segregation Demo</div>
+    </div>
+
+    <div class="thumb">
+      <img src="https://media.istockphoto.com/id/831836740/photo/sound-level-meter.jpg?s=612x612&w=0&k=20&c=mTf4OT_ckWBUIJo3i1gO8NONXqPv7rus_MbxJUxx0sg="
+           alt="Vendor microphone awareness"
+           style="width:100%;height:120px;object-fit:cover;border-radius:6px">
+      <div style="font-size:12px;margin-top:4px">Vendor Awareness on Noise Control</div>
+    </div>
+
+  </div>
+</section>
+
+
+    <footer>
+      <div style="max-width:1000px;margin:0 auto">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div style="text-align:left">
+            <strong>Chinnamiram Community Project</strong><br/>
+            <small>Implemented by SRKR Engineering College — Community Service Internship (B23IT3114)</small>
+          </div>
+          <div style="text-align:right">
+            <small>Contact: <a href="mailto:team@csp.example">team@csp.example</a> • <a href="#about">Read report</a></small>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+<script src="script.js"></script>
+</body>
+</html>

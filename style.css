@@ -1,0 +1,76 @@
+/* ====== Simple Reset ====== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:#222; background: #faf9fb; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale }
+    a { color: inherit; text-decoration: none; }
+
+    /* ====== Layout ====== */
+    header { background: linear-gradient(90deg,#6c5ce7 0%, #8e7af6 100%); color: #fff; padding: 18px 20px; position: sticky; top:0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand svg { width:42px; height:42px; border-radius:8px; background: rgba(255,255,255,0.08); padding:6px; }
+    nav { margin-left:auto; display:flex; gap:12px; align-items:center; }
+    .nav-link { padding:8px 12px; border-radius:8px; font-weight:600; font-size:14px; }
+    .nav-link:hover { background: rgba(255,255,255,0.08); }
+
+    /* Mobile */
+    .hamburger { display:none; background: none; border: none; color: #fff; font-size:20px; margin-left:12px; }
+
+    main { padding:36px 20px; }
+    .hero { display:flex; gap:28px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:linear-gradient(180deg,#fff 0,#fff 100%); padding:28px; border-radius:12px; box-shadow: 0 4px 18px rgba(21,21,21,0.04); }
+    .hero-left { flex:1 1 420px; min-width:280px; }
+    .hero-right { flex:1 1 360px; background:#fff; border-radius:10px; padding:10px; display:grid; gap:10px; justify-items:center; }
+    h1 { font-size:28px; margin-bottom:10px; color:#281b6e; }
+    p.lead { color:#444; line-height:1.5; }
+
+    /* cards */
+    .cards { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:18px; }
+    .card { background: linear-gradient(180deg,#fff,#fbfbff); padding:14px; border-radius:10px; box-shadow: 0 6px 18px rgba(16,24,40,0.04); border:1px solid rgba(40,40,60,0.03); }
+    .card h3 { font-size:16px; color:#2b106b; margin-bottom:8px; }
+    .card p { font-size:14px; color:#444; line-height:1.45; }
+
+    /* sections */
+    section { margin-top:28px; }
+    .section-head { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+    .section-head h2 { font-size:20px; color:#1f114b; }
+    .steps { display:grid; gap:12px; }
+    .step { display:flex; gap:12px; align-items:flex-start; background:#fff; padding:14px; border-radius:10px; border:1px solid rgba(30,30,60,0.03); box-shadow: 0 6px 18px rgba(10,12,30,0.02); }
+    .step-number { width:44px; height:44px; background:linear-gradient(90deg,#6c5ce7,#8e7af6); color:#fff; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:700; }
+    .step-content h4 { font-size:16px; margin-bottom:6px; color:#2b106b; }
+    .step-content p { font-size:14px; color:#555; line-height:1.5; }
+
+    /* gallery */
+
+    .gallery { display:grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+ .thumb { background:#fff; border-radius:8px; padding:8px; display:flex; align-items:center; justify-content:center; height:120px; border:1px dashed rgba(70,70,120,0.06); color:#444; font-size:12px; text-align:center; }
+    .thumb {
+      background:#fff;
+      border-radius:8px;
+      padding:8px;
+      display:flex;
+      flex-direction:column; /* stack image above caption */
+      gap:6px;
+      align-items:center;
+      justify-content:flex-start;
+      height:auto;            /* allow content-driven height */
+      min-height:140px;
+      border:1px dashed rgba(70,70,120,0.06);
+      color:#444;
+      font-size:12px;
+      text-align:center;
+    }
+
+    /* footer */
+    footer { margin-top:36px; padding:18px 0; color:#555; text-align:center; font-size:14px; }
+
+    /* form */
+    .survey-form { display:grid; gap:10px; margin-top:12px; }
+    input, textarea, select, button { font:inherit; padding:10px; border-radius:8px; border:1px solid rgba(40,40,60,0.08); }
+    button.primary { background: linear-gradient(90deg,#6c5ce7,#8e7af6); color:#fff; border:none; font-weight:700; cursor:pointer; }
+    small.hint { color:#666; font-size:13px; }
+
+    @media (max-width:880px) {
+      nav { display:none; }
+      .hamburger { display:inline-flex; }
+      .hero { padding:18px; }
+      h1 { font-size:22px; }
+    }
